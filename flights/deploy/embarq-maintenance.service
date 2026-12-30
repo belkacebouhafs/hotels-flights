@@ -1,0 +1,8 @@
+[Unit]
+Description=Maintenance Embarq
+
+[Service]
+Type=oneshot
+User=embarq
+WorkingDirectory=/opt/flights
+ExecStart=/opt/flights/.venv/bin/python manage.py maintenance

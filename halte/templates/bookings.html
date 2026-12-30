@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<h1>Mes réservations</h1>
+{% for b in items %}<article><h2>{{b.room_type.hotel.name}}</h2>
+<p>{{b.reference}} : {{b.room_type.name}}, du {{b.check_in.strftime('%d/%m/%Y')}} au {{b.check_out.strftime('%d/%m/%Y')}},
+{{b.total_price}} € ({{'confirmée' if b.status == 'confirmed' else 'annulée'}})</p>
+{% set p = payment(b.id) %}{% if p %}<p>Paiement : {{ {'paid':'payé','pending':'en attente','refunded':'remboursé'}[p.status] }}</p>{% endif %}
+{% if b.status == 'confirmed' and (not p or p.status == 'pending') %}<p><a href="{{url_for('pay', bid=b.id)}}">Payer maintenant</a></p>{% endif %}
+{% if b.status == 'confirmed' and b.check_in > today %}<form method="post" action="{{url_for('cancel', bid=b.id)}}">
+<input type="hidden" name="csrf" value="{{session.csrf}}"><button>Annuler la réservation</button></form>
+{% elif b.status == 'confirmed' and b.check_out <= today and not b.review %}
+<form method="post" action="{{url_for('review', bid=b.id)}}"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<input type="number" name="score" min="1" max="10" placeholder="Note /10" required>
+<input name="comment" placeholder="Votre avis" maxlength="1000"><button>Publier l'avis</button></form>{% endif %}
+</article>{% else %}<p>Aucune réservation. <a href="/">Chercher un hôtel</a></p>{% endfor %}{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Où partez-vous ?</h1>
+<form class="panel" action="/search">
+<label>Départ (code)<input name="origin" required maxlength="3" placeholder="CDG"></label>
+<label>Arrivée (code)<input name="destination" required maxlength="3" placeholder="JFK"></label>
+<label>Aller<input type="date" name="out" min="{{ today }}" required></label>
+<label>Retour (facultatif)<input type="date" name="back" min="{{ today }}"></label>
+<label>Adultes<input type="number" name="adults" min="1" max="6" value="1"></label>
+<button>Rechercher des vols</button></form>{% endblock %}

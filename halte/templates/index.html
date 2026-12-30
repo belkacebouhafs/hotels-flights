@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Votre prochaine escapade commence ici</h1><p>Choisissez une ville et vos dates, on s’occupe du reste.</p>
+<form><input name="city" placeholder="Ville (Paris, Lyon, Nice)" value="{{city}}">
+<label>Arrivée <input type="date" name="check_in" value="{{a}}"></label>
+<label>Départ <input type="date" name="check_out" value="{{b}}"></label>
+<label>Chambres <input type="number" name="rooms" min="1" max="5" value="{{n}}"></label>
+<button>Rechercher</button></form></section>
+<h2>Nos haltes disponibles</h2>
+<div class="grid">{% for h, price in results %}<article>{% if h.photos %}<img class="photo" src="/static/uploads/{{h.photos[0].filename}}" alt="{{h.name}}">{% else %}<span class="photo"></span>{% endif %}
+<h2><a href="{{url_for('hotel', hid=h.id, check_in=a, check_out=b, rooms=n)}}">{{h.name}}</a></h2>
+<p class="stars">{{"★"*h.stars}}</p><p>{{h.description}}</p><p>{{h.city}}, {{h.stars}} étoiles. {{h.amenities|map(attribute='name')|join(', ')}}</p>
+<strong class="price">Dès {{price}} € le séjour</strong> <a class="cta" href="{{url_for('hotel', hid=h.id, check_in=a, check_out=b, rooms=n)}}">Voir les chambres</a></article>
+{% else %}<p>Aucun hôtel disponible. Essayez une autre ville ou d'autres dates.</p>{% endfor %}</div>
+{% endblock %}

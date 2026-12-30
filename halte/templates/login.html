@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Se connecter</h1><form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<input type="email" name="email" placeholder="E-mail" required>
+<input type="password" name="password" placeholder="Mot de passe" required><button>Se connecter</button></form>
+<p><a href="/forgot">Mot de passe oublié ?</a></p><h2>Créer un compte</h2><form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<input type="hidden" name="action" value="register"><input name="full_name" placeholder="Nom complet" required>
+<input type="email" name="email" placeholder="E-mail" required>
+<input type="password" name="password" placeholder="8 caractères minimum" minlength="8" required>
+<button>Créer le compte</button></form>{% endblock %}

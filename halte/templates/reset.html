@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>Mot de passe</h1>
+<form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+{% if token %}<input type="password" name="password" placeholder="Nouveau mot de passe" minlength="8" required>
+{% else %}<input type="email" name="email" placeholder="Votre e-mail" required>{% endif %}
+<button>Valider</button></form>{% endblock %}

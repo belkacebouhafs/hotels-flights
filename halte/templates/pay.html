@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Paiement</h1>
+<article><h2>{{bk.room_type.hotel.name}}</h2><p>Réservation {{bk.reference}} : <strong>{{bk.total_price}} €</strong></p>
+<form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<button>{{'Payer par carte' if stripe_on else 'Simuler le paiement (démo)'}}</button></form></article>{% endblock %}

@@ -1,0 +1,14 @@
+:root{--blue:#0b3d91;--sign:#ffc400;--ink:#14213d;--bg:#eef2f8;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Barlow,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.2rem;background:var(--blue);border-bottom:6px solid var(--sign)}
+header a,header span{color:#fff;text-decoration:none}header a,h1,h2,.leg b{font:700 1.8rem 'Barlow Condensed',sans-serif}
+main{max-width:52rem;margin:auto;padding:1.2rem}h1{font-size:2.6rem;margin:.5rem 0}h2{font-size:1.4rem;margin:0}
+.panel{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;background:var(--card);border:0;padding:1.2rem;margin:1rem 0}
+label{display:flex;flex-direction:column;flex:1 1 10rem}input,select{font:inherit;padding:.5rem;border:1px solid #8a97ad}
+button,.btn{font:600 1rem Barlow,sans-serif;background:var(--sign);color:var(--ink);border:0;padding:.7rem 1.2rem;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ticket{display:flex;flex-wrap:wrap;background:var(--card);margin:1rem 0}.ticket>div:first-child{flex:1 1 24rem;padding:1rem}
+.stub{display:flex;flex-direction:column;justify-content:center;gap:.6rem;padding:1rem;border-left:3px dashed var(--bg);text-align:center}
+.stub strong{font-size:1.4rem}.leg{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline}
+.alert{background:#fff3c4;border-left:6px solid var(--sign);padding:.8rem}
+.birth{display:flex;flex-wrap:wrap;gap:.4rem;flex:1 1 18rem}.birth span{flex-basis:100%}

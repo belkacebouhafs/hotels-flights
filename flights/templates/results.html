@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ offers|length }} vols trouvés</h1>
+{% for offer in offers %}<article class="ticket"><div><h2>{{ offer.owner.name }}</h2>{% include "_trip.html" %}</div>
+<div class="stub"><strong>{{ offer.total_amount }} {{ offer.total_currency }}</strong>
+<a class="btn" href="/book/{{ offer.id }}">Choisir ce vol</a></div></article>
+{% else %}<p>Aucun vol pour ces critères. <a href="/">Changer de dates</a></p>{% endfor %}{% endblock %}

@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Halte</title>
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header><b><a href="/">Halte</a></b>
+{% if g.user %}{% if g.user.role == 'owner' %}<a href="/manage">Espace hôtelier</a>{% endif %}<a href="/bookings">Mes réservations</a>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Se déconnecter</button></form>
+{% else %}<a href="/login">Se connecter</a>{% endif %}</header>
+<main>{% for m in get_flashed_messages() %}<p role="status"><strong>{{m}}</strong></p>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>

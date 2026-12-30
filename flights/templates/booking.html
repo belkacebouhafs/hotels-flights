@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+{% if b.status == 'CONFIRMED' %}<h1>Réservation confirmée</h1><p>Référence compagnie : <strong>{{ b.pnr }}</strong></p>
+{% elif b.status == 'FAILED' %}<h1>Réservation non aboutie</h1><p>{{ b.error }}. Aucun montant n'a été débité. <a href="/">Nouvelle recherche</a></p>
+{% elif b.status == 'PENDING_PAYMENT' %}<h1>Paiement en attente</h1><p>Actualisez cette page dans un instant.</p>
+{% else %}<h1>Vérification en cours</h1><p>Ne payez pas une seconde fois. Notre équipe contrôle votre réservation.</p>{% endif %}
+{% set offer = b.offer %}{% include "_trip.html" %}<p>{{ b.amount }} {{ b.currency }}</p>{% endblock %}

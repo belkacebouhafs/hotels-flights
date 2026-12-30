@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{h.name}}</h1><p>{{h.address}}. {{h.description}}</p>
+<form><label>Arrivée <input type="date" name="check_in" value="{{a}}"></label><label>Départ <input type="date" name="check_out" value="{{b}}"></label><label>Chambres <input type="number" name="rooms" min="1" max="5" value="{{n}}"></label><button>Voir les disponibilités</button></form>
+<p>Du {{a.strftime('%d/%m/%Y')}} au {{b.strftime('%d/%m/%Y')}}, {{n}} chambre(s)</p>
+<div class="gallery">{% for p in h.photos if not p.room_type_id %}<img src="/static/uploads/{{p.filename}}" alt="{{h.name}}">{% endfor %}</div>
+{% for rt, price in rooms %}<article>{% for p in h.photos if p.room_type_id == rt.id %}{% if loop.first %}<img class="photo" src="/static/uploads/{{p.filename}}" alt="{{rt.name}}">{% endif %}{% endfor %}<h2>{{rt.name}}</h2><p>{{rt.capacity}} personnes par chambre</p>
+{% if price is not none %}<form method="post" action="{{url_for('book', rid=rt.id)}}">
+<input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="check_in" value="{{a}}">
+<input type="hidden" name="check_out" value="{{b}}"><input type="hidden" name="rooms" value="{{n}}">
+<strong>{{price}} €</strong> <button>Réserver</button></form>
+{% else %}<p>Complet à ces dates.</p>{% endif %}</article>{% endfor %}
+<h2>Avis</h2>{% for r in reviews %}<p><strong>{{r.score}}/10</strong> {{r.comment}}</p>
+{% else %}<p>Pas encore d'avis.</p>{% endfor %}{% endblock %}

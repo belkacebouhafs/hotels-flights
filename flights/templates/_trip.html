@@ -1,0 +1,5 @@
+{% for s in offer.slices %}<div class="leg">
+<b>{{ s.origin.iata_code }}</b><span>{{ s.segments[0].departing_at[:16]|replace('T',' ') }}</span>
+<i>{{ 'direct' if s.segments|length == 1 else (s.segments|length - 1)|string + ' escale(s)' }}</i>
+<b>{{ s.destination.iata_code }}</b><span>{{ s.segments[-1].arriving_at[:16]|replace('T',' ') }}</span>
+</div>{% endfor %}
